@@ -131,6 +131,8 @@ struct AppSettings {
     int bindAds = 1001;         // right mouse (tap = toggle, hold = hold)
     int rcPreset = 1;           // recoil drill weapon class
     int enemyStyle = 0;         // 0 = tactical operator models, 1 = classic spheres
+    bool hitSounds = true;      // subtle hit / miss ticks
+    float hitVolume = 0.5f;
     std::string lastProfile = "Default";
 };
 

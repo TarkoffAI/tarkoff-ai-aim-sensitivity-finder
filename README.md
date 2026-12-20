@@ -28,6 +28,7 @@ Most aim trainers are general-purpose, and the best features often sit behind a 
 - **Blind tests, so you can't fool yourself.** You play short rounds at hidden sensitivities in random order. An AI model (Bayesian optimization) maps how *your* aim changes with sensitivity, while accounting for warm-up, fatigue and test difficulty.
 - **It tells you the truth.** A change is only recommended when it beats your current setting with at least 95% probability. If the data isn't there yet, it says *"needs more data"* instead of guessing. Every claim comes with the number of rounds behind it and a realistic range.
 - **20 Tarkov-style drills.** Jiggle peeks, corner clears (including pushing through a room), headshots on strafing enemies, recoil control, shoot / don't shoot, hip-to-ADS, long-range holdover, sound awareness and more, with enemies drawn as operators in black kit.
+- **Subtle hit / miss sounds.** A soft tick when you hit, a quieter thunk when you miss - feedback, not gunshots (adjustable or off).
 - **It trains your weak spots.** It finds your weakest skill (tracking, flicking, precision, reaction, consistency) and gives you the drills that fix it. A live coach calls out what went wrong as you play.
 - **DPI advice for any mouse.** It detects Logitech, Razer, SteelSeries, Corsair, HyperX, ASUS, Glorious and more, tells you where your software shows DPI, and if you don't know your DPI, it can measure it with a ruler or a bank card.
 

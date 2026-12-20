@@ -371,7 +371,7 @@ bool saveAppSettings(const AppSettings& s) {
               {"targetColor", colJ(s.targetColor)}, {"targetOnColor", colJ(s.targetOnColor)},
               {"backgroundColor", colJ(s.backgroundColor)}, {"gridColor", colJ(s.gridColor)},
               {"targetSizeScale", s.targetSizeScale}, {"targetSpeedScale", s.targetSpeedScale},
-              {"breakSeconds", s.breakSeconds}, {"coachLive", s.coachLive}, {"lrAmmo", s.lrAmmo}, {"lrZero", s.lrZero}, {"lrMag", s.lrMag}, {"cueVolume", s.cueVolume}, {"bindStrafeLeft", s.bindStrafeLeft}, {"bindStrafeRight", s.bindStrafeRight}, {"bindLeanLeft", s.bindLeanLeft}, {"bindLeanRight", s.bindLeanRight}, {"bindForward", s.bindForward}, {"bindAds", s.bindAds}, {"rcPreset", s.rcPreset}, {"enemyStyle", s.enemyStyle}, {"lastProfile", s.lastProfile}};
+              {"breakSeconds", s.breakSeconds}, {"coachLive", s.coachLive}, {"lrAmmo", s.lrAmmo}, {"lrZero", s.lrZero}, {"lrMag", s.lrMag}, {"cueVolume", s.cueVolume}, {"bindStrafeLeft", s.bindStrafeLeft}, {"bindStrafeRight", s.bindStrafeRight}, {"bindLeanLeft", s.bindLeanLeft}, {"bindLeanRight", s.bindLeanRight}, {"bindForward", s.bindForward}, {"bindAds", s.bindAds}, {"rcPreset", s.rcPreset}, {"enemyStyle", s.enemyStyle}, {"hitSounds", s.hitSounds}, {"hitVolume", s.hitVolume}, {"lastProfile", s.lastProfile}};
     return writeFileAtomic(S(P(dataRoot()) / "settings.json"), j.dump(1));
 }
 
@@ -418,6 +418,8 @@ bool loadAppSettings(AppSettings& s) {
     s.bindAds = getv(j, "bindAds", d.bindAds);
     s.rcPreset = getv(j, "rcPreset", d.rcPreset);
     s.enemyStyle = getv(j, "enemyStyle", d.enemyStyle);
+    s.hitSounds = getv(j, "hitSounds", d.hitSounds);
+    s.hitVolume = getv(j, "hitVolume", d.hitVolume);
     s.lastProfile = getv<std::string>(j, "lastProfile", d.lastProfile);
     return true;
 }

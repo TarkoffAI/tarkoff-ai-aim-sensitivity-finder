@@ -965,3 +965,27 @@ TEST(weak_spots_untested_first_then_weakest_with_matching_drills) {
     auto rg = recommendedGames(skillSummary(p), 3);
     CHECK(rg[0] == gamesForSkill(Skill::Tracking)[0]);
 }
+
+TEST(hit_and_miss_feedback_sounds_are_subtle_and_distinct) {
+    auto hit = makeFeedbackPcm(true, 1.0), miss = makeFeedbackPcm(false, 1.0);
+    CHECK(!hit.empty() && !miss.empty());
+    CHECK(hit.size() < 44100 / 8 && miss.size() < 44100 / 8);  // under ~125 ms: a tick, not a bang
+    auto peak = [](const std::vector<int16_t>& v) { int m = 0; for (auto s : v) m = std::max(m, std::abs((int)s)); return m; };
+    auto zc = [](const std::vector<int16_t>& v) { int z = 0; for (size_t i = 1; i < v.size(); i++) if ((v[i - 1] < 0) != (v[i] < 0)) z++; return z; };
+    CHECK(peak(hit) < 32767 * 0.35);       // never loud, even at full volume
+    CHECK(peak(miss) < peak(hit));          // miss is the quieter one
+    CHECK(zc(hit) > 3 * zc(miss));          // hit is clearly higher pitched
+    CHECK(std::abs((int)hit.back()) < 200 && std::abs((int)miss.back()) < 200);  // fades out, no click at the end
+    auto quiet = makeFeedbackPcm(true, 0.25);
+    CHECK(peak(quiet) < peak(hit) * 0.3);   // volume scales
+    // click results: hit, miss, and friendly fire counts as a miss
+    auto sc = makeScenario(1);
+    ScenarioParams p;
+    p.seed = 4;
+    sc->begin(p);
+    const Target t = sc->targets()[0];
+    sc->click(t.yaw, t.pitch);
+    CHECK(sc->lastClickResult() == 1);
+    sc->click(wrap180(t.yaw + 60), 40);
+    CHECK(sc->lastClickResult() == -1);
+}

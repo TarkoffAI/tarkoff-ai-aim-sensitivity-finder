@@ -7,4 +7,6 @@
 namespace tal {
 void playWav(std::vector<uint8_t> wav);
 bool audioAvailable();
+// Subtle hit / miss feedback on its own waveOut channels (never cuts off the sound cues).
+void playFeedback(bool hit, double volume);
 }  // namespace tal

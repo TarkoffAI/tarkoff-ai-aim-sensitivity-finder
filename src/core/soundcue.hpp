@@ -14,6 +14,9 @@ enum class CueType { Footsteps = 0, Gunshot = 1 };
 std::vector<uint8_t> makeCueWav(double azimuthDeg, CueType type, uint64_t seed, double volume = 0.8);
 
 // for tests: RMS of left/right channel of a generated WAV
+// Subtle hit / miss feedback: hit = short soft high 'tick', miss = quieter low muted 'thunk'.
+// Mono 16-bit PCM at 44.1 kHz, no WAV header (played through waveOut).
+std::vector<int16_t> makeFeedbackPcm(bool hit, double volume);
 void wavChannelRms(const std::vector<uint8_t>& wav, double& left, double& right);
 
 }  // namespace tal

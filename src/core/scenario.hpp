@@ -110,6 +110,7 @@ public:
     virtual std::vector<std::string> summaryNotes(const TrialMetrics& /*m*/) const { return {}; }
     virtual std::string summaryWhy(const TrialMetrics& /*m*/) const { return {}; }
     TrialMetrics finish() { return rec_.finish(); }
+    int lastClickResult() const { return lastResult_; }  // +1 hit, -1 miss, 0 not a scored shot
     const std::vector<ShotInfo>& shotLog() const { return shotLog_; }
     const ScenarioInfo& info() const { return *info_; }
 
@@ -137,6 +138,7 @@ protected:
     std::string coachEvent_;
     std::vector<SoundCue> cues_;
     std::pair<double, double> kick_{0, 0};
+    int lastResult_ = 0;
     double velX_ = 0, velY_ = 0;            // crosshair velocity (EMA, deg/s)
     std::vector<std::pair<double, double>> prevT_, tvel_;  // target positions / velocities
     friend std::unique_ptr<Scenario> makeScenario(int id);

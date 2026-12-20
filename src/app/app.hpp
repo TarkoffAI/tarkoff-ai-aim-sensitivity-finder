@@ -126,6 +126,7 @@ private:
     double lastSaveAt_ = -1;
     std::shared_ptr<struct SimBot> qaBot_;
     bool qaFreezeView_ = false;
+    double lastTickAt_ = -1;
     unsigned thumbTex_[kNumGames] = {};
     bool thumbTried_[kNumGames] = {};
     double yaw_ = 0, pitch_ = 0;

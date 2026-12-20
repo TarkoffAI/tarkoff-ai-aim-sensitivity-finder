@@ -123,8 +123,11 @@ void Scenario::click(double viewYaw, double viewPitch) {
     si.vy = velY_;
     si.headDrill = info_->id == 24 || info_->id == 25;
     int h0 = hits_, s0 = shots_;
-    double b0 = rec_.bodyHitCount();
+    double b0 = rec_.bodyHitCount(), tk0 = rec_.teamKillCount();
     onClick();
+    // result of this click for hit / miss sounds: body hits count as hits, friendly fire as a miss
+    bool hitNow = hits_ > h0 || rec_.bodyHitCount() > b0;
+    lastResult_ = rec_.teamKillCount() > tk0 ? -1 : (hitNow ? 1 : (shots_ > s0 ? -1 : 0));
     if (shots_ > s0 && bi >= 0) {
         si.hit = hits_ > h0;
         si.body = rec_.bodyHitCount() > b0;

@@ -94,4 +94,30 @@ void wavChannelRms(const std::vector<uint8_t>& w, double& left, double& right) {
     right = std::sqrt(right / std::max<size_t>(1, frames));
 }
 
+std::vector<int16_t> makeFeedbackPcm(bool hit, double volume) {
+    const int sr = 44100;
+    volume = std::clamp(volume, 0.0, 1.0);
+    // hit: two soft high partials, 2 ms attack, ~25 ms decay (a light "tick", like a hitmarker)
+    // miss: low muted partial plus a touch of filtered noise, quieter (a dull "thunk")
+    double len = hit ? 0.09 : 0.11, f1 = hit ? 1760 : 196, f2 = hit ? 2640 : 294, tau = hit ? 0.022 : 0.030;
+    double peak = (hit ? 0.30 : 0.20) * volume;
+    int n = (int)(len * sr);
+    std::vector<int16_t> out(n);
+    uint64_t x = 0x9E3779B97F4A7C15ull;
+    double lp = 0;
+    for (int i = 0; i < n; i++) {
+        double t = (double)i / sr;
+        double env = std::min(1.0, t / 0.002) * std::exp(-t / tau);
+        double v = 0.7 * std::sin(2 * kPi * f1 * t) + 0.3 * std::sin(2 * kPi * f2 * t);
+        if (!hit) {
+            x ^= x << 13; x ^= x >> 7; x ^= x << 17;
+            double nz = ((x >> 11) * (1.0 / 9007199254740992.0)) * 2 - 1;
+            lp += 0.08 * (nz - lp);  // dark noise
+            v = 0.8 * v + 0.6 * lp;
+        }
+        out[i] = (int16_t)std::lround(std::clamp(v * env * peak, -1.0, 1.0) * 32767);
+    }
+    return out;
+}
+
 }  // namespace tal

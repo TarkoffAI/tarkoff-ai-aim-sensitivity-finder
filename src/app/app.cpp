@@ -377,6 +377,11 @@ std::string App::bindName(int code) const {
 
 void App::fire() {
     sc_->click(yaw_, pitch_);
+    int res = sc_->lastClickResult();
+    if (cfg_.hitSounds && res != 0 && (now_ - lastTickAt_ > 0.045 || res > 0)) {  // full-auto misses are thinned out
+        playFeedback(res > 0, cfg_.hitVolume);
+        lastTickAt_ = now_;
+    }
     auto k = sc_->takeKick();  // recoil drill: the gun moves your view; you pull it back
     yaw_ = wrap180(yaw_ + k.first);
     pitch_ = std::clamp(pitch_ + k.second, -89.0, 89.0);

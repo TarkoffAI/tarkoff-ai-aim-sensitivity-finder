@@ -10,6 +10,7 @@
 #include "../core/tarkov.hpp"
 #include "GLFW/glfw3.h"
 #include "app.hpp"
+#include "audio.hpp"
 #include "imgui.h"
 #include "implot.h"
 #include "ui.hpp"
@@ -1281,6 +1282,18 @@ void App::pageSettings() {
         ImGui::TextUnformatted("Enemy look");
         ui::segmented("enemylook", {"Operators (black kit)", "Classic shapes"}, cfg_.enemyStyle, 420);
         ui::dimText("Operators: helmet, plate carrier and rifle around the same hitboxes. Classic: simple shapes, easiest to see.");
+        ImGui::Spacing();
+        ImGui::Checkbox("Hit / miss sounds", &cfg_.hitSounds);
+        ImGui::SameLine();
+        ui::helpMarker("A soft tick when you hit and a quieter low thunk when you miss. Not gunshots - just feedback.");
+        ImGui::BeginDisabled(!cfg_.hitSounds);
+        ImGui::SetNextItemWidth(260);
+        ImGui::SliderFloat("##hitvol", &cfg_.hitVolume, 0.05f, 1.0f, "Volume %.2f");
+        ImGui::SameLine();
+        if (ui::secondaryButton("Test hit")) playFeedback(true, cfg_.hitVolume);
+        ImGui::SameLine();
+        if (ui::secondaryButton("Test miss")) playFeedback(false, cfg_.hitVolume);
+        ImGui::EndDisabled();
         ImGui::ColorEdit3("Background", &cfg_.backgroundColor.r);
         ImGui::ColorEdit3("Grid lines", &cfg_.gridColor.r);
         ImGui::Spacing();
