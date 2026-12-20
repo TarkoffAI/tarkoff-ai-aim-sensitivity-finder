@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-Windows%20(free)-e0b04d?style=for-the-badge&logo=windows&logoColor=black" alt="Download for Windows"></a>
+  <a href="../../releases"><img src="https://img.shields.io/badge/Download-Windows%20(free)-e0b04d?style=for-the-badge&logo=windows&logoColor=black" alt="Download for Windows"></a>
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ Most aim trainers are general-purpose, and the best features often sit behind a 
 
 ## Download and run
 
-1. Download the latest **`Tarkoff-AI-Aim-Sensitivity-Finder-...-win64.zip`** from [Releases](../../releases/latest).
+1. Download the latest **`Tarkoff-AI-Aim-Sensitivity-Finder-...-win64.zip`** from [Releases](../../releases).
 2. Unzip it anywhere (for example `Documents\Tarkoff`).
 3. Run **`TarkoffAimSensFinder.exe`**. No installer and no account needed.
 4. Have Tarkov's settings handy: the setup asks for your sensitivity, aiming sensitivity, FOV, resolution and mouse DPI.
